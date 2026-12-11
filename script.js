@@ -461,7 +461,7 @@ const WHATSAPP_NUMBER = "522216507567";
   const resMedia = $("#res-media"), resEsp = $("#res-esp"), resPro = $("#res-pro"), resAlso = $("#res-also"), resCta = $("#res-cta");
   let activeChip = chips[0];
   const bySlug = (s) => $('[data-esp="' + s + '"]');
-  const hasPerson = (t) => /^(Dra?\.|Lic\.|Nutri|Psic\.)/.test(t);
+  const hasPerson = (t) => /^(Dra?\.|Lic\.|Nutri|Psic\.|Esp\.)/.test(t);
   function selectChip(btn, userAction) {
     activeChip = btn;
     chips.forEach((c) => c.setAttribute("aria-pressed", c === btn ? "true" : "false"));
