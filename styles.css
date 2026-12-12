@@ -159,6 +159,12 @@ body.menu-open .site-header { background: transparent; color: #fff; box-shadow: 
 /* ---------- HERO ---------- */
 .hero { position: relative; min-height: max(100svh, 640px); display: flex; flex-direction: column; color: var(--inv); background: linear-gradient(160deg, var(--deep), var(--navy)); overflow: hidden; overflow: clip; }
 .hero__bg { position: absolute; inset: 0; pointer-events: none; }
+.hero__bg::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 16, 56, .45) 0%, rgba(10, 16, 56, .6) 48%, rgba(10, 16, 56, .93) 100%), url("assets/img/fondo-recepcion.jpg") 50% 30% / cover no-repeat; }
+@media (min-width: 1024px) {
+  .hero__bg::before { background: linear-gradient(90deg, rgba(10, 16, 56, .9) 0%, rgba(10, 16, 56, .68) 46%, rgba(10, 16, 56, .38) 100%), linear-gradient(180deg, transparent 55%, rgba(10, 16, 56, .88) 100%), url("assets/img/fondo-recepcion.jpg") 50% 40% / cover no-repeat; }
+}
+.hero__bg .aurora { display: none; }
+.hero__bg .floor { display: none; }
 .aurora { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; width: 60vmax; height: 60vmax; animation: drift 26s ease-in-out infinite alternate; }
 .aurora--a { background: var(--cyan); left: -25vmax; top: -20vmax; opacity: .28; }
 .aurora--b { background: var(--rose); right: -25vmax; top: 10%; opacity: .26; animation-duration: 30s; animation-delay: -8s; }
