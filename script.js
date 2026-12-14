@@ -144,7 +144,7 @@ const WHATSAPP_NUMBER = "522216507567";
       });
       $$("em.split .ch", h1).forEach((ch, i, all) => {
         const k = all.length > 1 ? i / (all.length - 1) : 0;
-        const a = [45, 212, 230], b = [255, 92, 138];
+        const a = [184, 136, 58], b = [132, 98, 42];
         ch.style.color = "rgb(" + a.map((v, j) => Math.round(v + (b[j] - v) * k)).join(",") + ")";
       });
       window.anime.set(chars, { opacity: 0, rotateX: -80, translateY: 30 });
@@ -240,32 +240,19 @@ const WHATSAPP_NUMBER = "522216507567";
     }
   }
 
-  /* ---- Manifiesto */
+  /* ---- Manifiesto: el texto se ve COMPLETO de una vez (antes se iluminaba palabra por palabra
+     con el scroll y a los pacientes les costaba leerlo). El scroll solo anima el adorno y los números. */
   (function manifesto() {
-    const sec = $("#nosotros"), txt = $("#manifesto-text"), nums = $(".nums", sec);
-    if (!txt) return;
-    const frag = document.createDocumentFragment(), words = [];
-    txt.childNodes.forEach((n) => {
-      const isEm = n.nodeType === 1;
-      const text = n.textContent;
-      text.split(/(\s+)/).forEach((tok) => {
-        if (!tok) return;
-        if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(" ")); return; }
-        const s = document.createElement("span"); s.className = "w" + (isEm ? " k" : ""); s.textContent = tok;
-        frag.appendChild(s); words.push(s);
-      });
-    });
-    txt.textContent = ""; txt.appendChild(frag);
-    let lastLit = -1, numsDone = false;
-    if (reduced) { words.forEach((w) => w.classList.add("on")); nums.classList.add("on"); return; }
-    addScrub(sec, "sticky", (p) => {
-      const lit = Math.floor(clamp((p - 0.06) / 0.72) * words.length + 0.001);
-      if (lit !== lastLit) { words.forEach((w, i) => w.classList.toggle("on", i < lit)); lastLit = lit; }
-      if (p > 0.85 && !numsDone) {
-        numsDone = true; nums.classList.add("on");
-        $$("[data-count], [data-count-esp]", nums).forEach((el) => countTo(el, el.hasAttribute("data-count") ? Number(el.dataset.count) : nEsp, 1500));
-      }
-    });
+    const sec = $("#nosotros"), nums = sec && $(".nums", sec);
+    if (!sec || !nums) return;
+    let numsDone = false;
+    const showNums = () => {
+      if (numsDone) return;
+      numsDone = true; nums.classList.add("on");
+      $$("[data-count], [data-count-esp]", nums).forEach((el) => countTo(el, el.hasAttribute("data-count") ? Number(el.dataset.count) : nEsp, 1500));
+    };
+    if (reduced) { nums.classList.add("on"); return; }
+    addScrub(sec, "enter", (p) => { if (p > 0.85) showNums(); });
   })();
 
   /* ---- Pasillo de especialidades */
@@ -349,7 +336,7 @@ const WHATSAPP_NUMBER = "522216507567";
   const hero = $("#inicio");
   const cv = $("#particles"), ctx = cv.getContext("2d");
   let pw = 0, ph = 0, dpr = 1, parts = [], partRun = false, mouse = { x: -999, y: -999 };
-  const colors = ["45,212,230", "217,47,95", "255,255,255"];
+  const colors = ["185,146,86", "20,32,74", "185,146,86"];
   function initParticles() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     pw = cv.clientWidth; ph = cv.clientHeight;
@@ -384,7 +371,7 @@ const WHATSAPP_NUMBER = "522216507567";
       if (lines && !still) {
         for (let j = i + 1; j < parts.length; j++) {
           const q = parts[j], dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy;
-          if (d2 < 12100) { ctx.strokeStyle = "rgba(45,212,230," + (0.14 * (1 - d2 / 12100)).toFixed(3) + ")"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+          if (d2 < 12100) { ctx.strokeStyle = "rgba(185,146,86," + (0.2 * (1 - d2 / 12100)).toFixed(3) + ")"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
         }
       }
     }
